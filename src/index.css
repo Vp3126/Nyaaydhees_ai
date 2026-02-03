@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Judicial Case Analysis System - Professional Legal Theme */
+
+@layer base {
+  :root {
+    /* Palette: Smoky Black, Olive Drab, Bone, Floral White */
+
+    /* Bone Background (Swapped) */
+    --background: 40 25% 79%;
+    /* Smoky Black Foreground */
+    --foreground: 72 16% 6%;
+
+    /* Floral White for Cards (Swapped) */
+    --card: 39 100% 98%;
+    --card-foreground: 72 16% 6%;
+
+    /* Floral White for Popovers */
+    --popover: 39 100% 98%;
+    --popover-foreground: 72 16% 6%;
+
+    /* Olive Drab Primary */
+    --primary: 51 8% 31%;
+    --primary-foreground: 39 100% 98%;
+
+    /* Floral White Secondary */
+    --secondary: 39 100% 98%;
+    --secondary-foreground: 72 16% 6%;
+
+    /* Muted version of Olive/Bone */
+    --muted: 40 25% 70%;
+    --muted-foreground: 51 8% 31%;
+
+    /* Olive Drab Accent */
+    --accent: 51 8% 31%;
+    --accent-foreground: 39 100% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 51 8% 31%;
+    --input: 51 8% 31%;
+    --ring: 51 8% 31%;
+
+    --radius: 0.5rem;
+
+    /* Status colors maintained but adjusted slightly if needed, keeping original for now */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 11%;
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+    --pending: 262 83% 58%;
+    --pending-foreground: 0 0% 100%;
+
+    /* AI confidence levels */
+    --confidence-high: 142 76% 36%;
+    --confidence-medium: 38 92% 50%;
+    --confidence-low: 0 84% 60%;
+
+    /* Sidebar - Smoky Black */
+    --sidebar-background: 72 16% 6%;
+    --sidebar-foreground: 40 25% 79%;
+    /* Bone text */
+    --sidebar-primary: 51 8% 31%;
+    --sidebar-primary-foreground: 39 100% 98%;
+    --sidebar-accent: 51 8% 31%;
+    --sidebar-accent-foreground: 39 100% 98%;
+    --sidebar-border: 51 8% 31%;
+    --sidebar-ring: 51 8% 31%;
+  }
+
+  .dark {
+    /* In dark mode, we invert: Smoky Black background, Floral White/Bone text */
+    --background: 72 16% 6%;
+    --foreground: 39 100% 98%;
+
+    --card: 72 16% 10%;
+    /* Slightly lighter smoky black */
+    --card-foreground: 39 100% 98%;
+
+    --popover: 72 16% 10%;
+    --popover-foreground: 39 100% 98%;
+
+    /* Olive Drab still works as primary */
+    --primary: 51 8% 31%;
+    --primary-foreground: 39 100% 98%;
+
+    --secondary: 72 16% 15%;
+    --secondary-foreground: 39 100% 98%;
+
+    --muted: 72 16% 15%;
+    --muted-foreground: 40 25% 70%;
+
+    --accent: 51 8% 31%;
+    --accent-foreground: 39 100% 98%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 51 8% 31%;
+    --input: 51 8% 31%;
+    --ring: 51 8% 31%;
+
+    --sidebar-background: 72 16% 4%;
+    /* Even darker for sidebar */
+    --sidebar-foreground: 40 25% 79%;
+    --sidebar-primary: 51 8% 31%;
+    --sidebar-primary-foreground: 39 100% 98%;
+    --sidebar-accent: 72 16% 15%;
+    --sidebar-accent-foreground: 39 100% 98%;
+    --sidebar-border: 72 16% 15%;
+    --sidebar-ring: 51 8% 31%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Source Sans 3', system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50 shadow-lg;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+
+  .ai-confidence-bar {
+    @apply h-2 rounded-full bg-muted overflow-hidden;
+  }
+
+  .judicial-header {
+    @apply text-3xl font-semibold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
